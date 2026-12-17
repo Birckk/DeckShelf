@@ -2,15 +2,15 @@
   <img src="https://raw.githubusercontent.com/Birckk/DeckShelf/main/public/icons/icon-192.png" width="96" alt="">
 </p>
 
-DeckShelf shows your Magic: The Gathering decks as a wall of cards. Filter them, then let it pick one at random when the table can't decide what to play. DeckShelf 1.1.1 gives links to the site a proper preview and tells search engines what DeckShelf is.
+DeckShelf shows your Magic: The Gathering decks as a wall of cards. Filter them, then let it pick one at random when the table can't decide what to play. DeckShelf 1.1.2 makes picks for several players easy to read on phones.
 
 ![The collection view with commander cards](https://raw.githubusercontent.com/Birckk/DeckShelf/main/docs/images/collection.jpg)
 
 ## Get it
 
 - **In your browser:** [deckshelf.birckk.com](https://deckshelf.birckk.com). Nothing to install. Your collection is saved in your browser; the server keeps no account or deck database.
-- **Windows:** download **DeckShelf-Setup-1.1.1-x64.exe** below and run it. It installs for your user without admin rights and adds a Start menu entry and an uninstaller. Prefer no install? The **windows-x64.zip** is the same app to unzip and run.
-- **Docker:** `docker pull ghcr.io/birckk/deckshelf:v1.1.1`. See [hosting](https://github.com/Birckk/DeckShelf/blob/main/docs/HOSTING.md).
+- **Windows:** download **DeckShelf-Setup-1.1.2-x64.exe** below and run it. It installs for your user without admin rights and adds a Start menu entry and an uninstaller. Prefer no install? The **windows-x64.zip** is the same app to unzip and run.
+- **Docker:** `docker pull ghcr.io/birckk/deckshelf:v1.1.2`. See [hosting](https://github.com/Birckk/DeckShelf/blob/main/docs/HOSTING.md).
 
 The Windows app is **unsigned**, so SmartScreen warns before it runs: choose *More info* → *Run anyway*. `SHA256SUMS.txt` lets you check the download wasn't corrupted.
 
@@ -18,6 +18,11 @@ The Windows app is **unsigned**, so SmartScreen warns before it runs: choose *Mo
   <img src="https://raw.githubusercontent.com/Birckk/DeckShelf/main/docs/images/helix.jpg" alt="The picker's helix of decks" width="49%">
   <img src="https://raw.githubusercontent.com/Birckk/DeckShelf/main/docs/images/picker.jpg" alt="A deck chosen by the picker" width="49%">
 </p>
+
+## New in 1.1.2
+
+- **Picks for several players on phones.** Picking for two to four players on a phone now shows each pick as a large square of its commander's artwork, with the player, the colours and the whole deck name on it. Before, the cards shrank to thumbnails and the names were cut off. This works in both the helix and the shuffle. Bigger screens keep the full cards.
+- The Windows app shows the same tiles when its window is very short; otherwise it only changes its version number.
 
 ## New in 1.1.1
 
