@@ -34,7 +34,7 @@
 .phase-gather .gather-card { animation: shuffle-gather 700ms cubic-bezier(.22,.7,.3,1) both; animation-delay: var(--delay); }
 .phase-shuffle .gather-card { animation: table-shuffle 550ms ease-in-out 2; animation-delay: calc(mod(var(--i), 3) * -120ms); }
 
-.shuffle-seats { --cols: var(--seats); --rows: 1; --seat-chrome: 86px; --gap: 24px; --card-w: min(220px, calc((100cqw - 40px - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc(((100cqh - var(--rows) * var(--seat-chrome) - (var(--rows) - 1) * var(--gap) - 24px) / var(--rows)) * .714)); display: grid; align-items: start; align-content: center; grid-template-columns: repeat(var(--cols), var(--card-w)); justify-content: center; gap: var(--gap); padding: 12px; margin: 0; list-style: none; }
+.shuffle-seats { --cols: var(--seats); --rows: 1; --seat-chrome: 86px; --gap: 24px; --card-w: min(220px, calc((100cqw - 40px - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc(((100cqh - var(--rows) * var(--seat-chrome) - (var(--rows) - 1) * var(--gap) - 24px) / var(--rows)) * var(--ratio, .714))); display: grid; align-items: start; align-content: center; grid-template-columns: repeat(var(--cols), var(--card-w)); justify-content: center; gap: var(--gap); padding: 12px; margin: 0; list-style: none; }
 .shuffle-seats .reveal-seat { min-width: 0; width: var(--card-w); }
 /* The glow sits on the card's wrapper, so it stays centred while the card flips. */
 .shuffle-card { position: relative; width: 100%; display: grid; place-items: center; }
@@ -77,6 +77,19 @@
   .shuffle-caption { font-size: 11px; gap: 3px; }
   .shuffle-caption > span:first-child { -webkit-line-clamp: 1; min-height: 1.2em; }
   .shuffle-seats .seat-label { font-size: 11px; }
+}
+
+/* Phones: square artwork tiles carry the seat and name (src/SeatTile.tsx), so the dealt
+   table keeps only the actions' room below it and the tiles fill the width (#177).
+   Like --table-top, this changes as the deal begins, before any seat is drawn. */
+.shuffle-picker.is-tiles:is(.phase-deal, .phase-flip, .phase-result) { --dock-space: 84px; }
+/* Square tiles, as wide as the helix's: the table less 12px each side. */
+.shuffle-picker.is-tiles .shuffle-seats.shuffle-seats { --gap: 12px; --card-w: min(220px, calc((100cqw - 24px - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc((100cqh - 12px - (var(--rows) - 1) * var(--gap)) / var(--rows))); padding: 8px 0 4px; }
+.shuffle-picker.is-tiles .shuffle-dealt { aspect-ratio: 1; }
+/* Narrow tables stay two by two even when short: tiles need no caption room. */
+@container (max-width: 550px) {
+  .shuffle-picker.is-tiles .shuffle-seats:is(.seats-3, .seats-4) { --cols: 2; --rows: 2; }
+  .shuffle-picker.is-tiles .shuffle-seats.seats-3 .reveal-seat:last-child { grid-column: 1 / -1; }
 }
 
 /* As the helix title: below the picker bar on narrower stages. */

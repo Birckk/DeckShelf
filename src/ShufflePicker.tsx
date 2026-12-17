@@ -7,6 +7,7 @@ import { PlayerCount, savedPlayers, savePlayers } from "./PlayerCount";
 import { usePickerMotion } from "./PickerMotion";
 import { PickerBar, useCompactPicker, type PresentationControl } from "./PickerControls";
 import { RevealGlow } from "./Atmosphere";
+import { SeatTileFace } from "./SeatTile";
 import { createShuffleDeal } from "./shuffle";
 import "./shuffle-picker.css";
 
@@ -30,6 +31,8 @@ export default function ShufflePicker({ decks, spinning, setSpinning, openDeck, 
   const seats = Math.max(1, Math.min(players, decks.length));
   const complete = phase === "result";
   const revealing = phase === "flip" || complete;
+  // Phones deal several players square artwork tiles instead of card faces (#177).
+  const tiles = compact && !!run && run.picks.length > 1;
   function cancel() { timers.current.forEach(clearTimeout); timers.current = []; }
   useEffect(() => {
     cancel(); setRun(null); setPhase("ready"); setSpinning(false);
@@ -84,7 +87,7 @@ export default function ShufflePicker({ decks, spinning, setSpinning, openDeck, 
       Instant pick
     </label>
   </div>;
-  return <section ref={scene} className={`shuffle-picker phase-${phase} ${instantPick ? 'is-instant' : ''} ${systemReduced ? 'reduced-motion' : ''}`} aria-label="Shuffle and deal picker">
+  return <section ref={scene} className={`shuffle-picker phase-${phase} ${tiles ? 'is-tiles' : ''} ${instantPick ? 'is-instant' : ''} ${systemReduced ? 'reduced-motion' : ''}`} aria-label="Shuffle and deal picker">
     <PickerBar
       compact={compact}
       presentation={presentation}
@@ -103,19 +106,19 @@ export default function ShufflePicker({ decks, spinning, setSpinning, openDeck, 
       </div>}
       {dealing && run && <ol className={`shuffle-seats seats-${run.picks.length}`} aria-label="Picked decks" style={{ '--seats': run.picks.length } as CSSProperties}>
         {run.picks.map((deck, i) => <li className="reveal-seat" key={deck.id} style={{ '--i': i } as CSSProperties}>
-          {run.picks.length > 1 && <span className="seat-label">Player {i + 1}</span>}
+          {run.picks.length > 1 && !tiles && <span className="seat-label">Player {i + 1}</span>}
           <div className="shuffle-card">
             {revealing && <RevealGlow deck={deck} />}
             <div className="shuffle-dealt">
               <div className="shuffle-flipper">
                 <div className="shuffle-back" aria-hidden="true"><CardBackArt colors={[]} /></div>
                 <button className="shuffle-front" disabled={!complete} tabIndex={complete ? 0 : -1} aria-hidden={!complete} aria-label={run.picks.length > 1 ? `View Player ${i + 1}'s deck ${deck.name}` : `View winning deck ${deck.name}`} onClick={() => openDeck(deck)}>
-                  <Artwork src={coverOf(deck).image} alt={coverOf(deck).name} colors={deck.colors} eager />
+                  {tiles ? <SeatTileFace deck={deck} seat={i + 1} /> : <Artwork src={coverOf(deck).image} alt={coverOf(deck).name} colors={deck.colors} eager />}
                 </button>
               </div>
             </div>
           </div>
-          <span className="shuffle-caption" style={{ visibility: revealing ? 'visible' : 'hidden' }} aria-hidden={!complete}><span>{deck.name}</span><Mana colors={deck.colors} size="mini" /></span>
+          {!tiles && <span className="shuffle-caption" style={{ visibility: revealing ? 'visible' : 'hidden' }} aria-hidden={!complete}><span>{deck.name}</span><Mana colors={deck.colors} size="mini" /></span>}
         </li>)}
       </ol>}
     </div>

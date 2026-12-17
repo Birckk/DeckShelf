@@ -94,6 +94,8 @@
   animation: chip-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .chain-chips li span {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 11px;
   color: var(--gold);
 }
@@ -126,7 +128,7 @@
   --card-w: min(
     210px,
     calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)),
-    calc(((100cqh - var(--rows) * var(--chrome) - (var(--rows) - 1) * var(--gap)) / var(--rows)) * 0.718)
+    calc(((100cqh - var(--rows) * var(--chrome) - (var(--rows) - 1) * var(--gap)) / var(--rows)) * var(--ratio, 0.718))
   );
   position: relative;
   display: flex;
@@ -207,6 +209,91 @@
     grid-column: 1 / -1;
     justify-self: center;
   }
+}
+
+/* Phones: square artwork tiles carry the seat and name, so they fill the width and
+   the height only caps them (#177). The result needs just the actions below it. */
+.has-winner .helix-reveal.is-tiles {
+  top: 52px;
+  bottom: 84px;
+  padding: 8px 12px 4px;
+}
+/* As specific as the two-by-two rule above, which this follows. */
+.helix-reveal.is-multi.is-tiles .reveal-seats {
+  --gap: 12px;
+  --chrome: 0px;
+  --ratio: 1;
+  height: 100%;
+  align-items: center;
+  align-content: center;
+}
+.helix-reveal.is-tiles .revealed-card {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+/* The tile's face, shared with the shuffle (src/SeatTile.tsx): seat and colours along
+   the top, the full name over a shade at the bottom, sized to the tile. */
+.helix-reveal.is-tiles .revealed-card,
+.shuffle-picker.is-tiles .shuffle-front {
+  container-type: inline-size;
+}
+.seat-tile-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #0b0c0ff2, #0b0c0fa6 45%, transparent 80%);
+  pointer-events: none;
+}
+.seat-tile-top {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 4px;
+}
+.seat-tile-chip,
+.seat-tile-top > .mana-row {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #15161be6;
+}
+.seat-tile-chip {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--gold);
+}
+/* Five colours beside the chip outgrow the narrowest tiles; they wrap below it, still at the right. */
+.seat-tile-top > .mana-row {
+  flex-shrink: 0;
+  margin-left: auto;
+  gap: 2px;
+}
+.seat-tile-top .mana {
+  width: 11px;
+  height: 11px;
+}
+.seat-tile-name {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: clamp(12px, 9.4cqi, 14.5px);
+  line-height: 1.15;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: #f2ead8;
+  text-shadow: 0 1px 5px #000;
 }
 
 @media (prefers-reduced-motion: reduce) {
