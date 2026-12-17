@@ -89,6 +89,7 @@ Avoid vague fantasy slogans, promotional filler, and all-caps micro-labels that 
 - Visual repetitions never alter the unique eligible pool or its equal selection odds.
 - Variation belongs in the actual spin's distance and duration. Respect reduced-motion settings throughout.
 - The reveal has one soft glow centred on and sized by the card, in every presentation and for every seat. It carries the deck's mana colours; no other coloured light goes with a result (fixed corner lights in the window background never lined up with the card, so they were removed). Do not put a filter on the helix: it flattens the 3D and makes every card jump. Dim the spiral by easing card opacity instead, both into a result and back out.
+- On phones (the compact picker), results for two to four players show each pick as a square artwork tile, the Collection's Compact shape: the seat chip and colours along the top, the whole deck name over a shade at the bottom. Full card faces shrank to about 30px on a real phone (about 375 × 665 once the browser's bars are counted) and cut the names (#177). Tiles fill the width, and the stage still fits without scrolling. Wider screens and single picks keep the full card face.
 
 ## Before shipping a visual change
 

@@ -26,6 +26,7 @@ import { PlayerCount, savePlayers, savedPlayers } from "./PlayerCount";
 import { usePickerMotion } from "./PickerMotion";
 import { PickerBar, useCompactPicker, type PresentationControl } from "./PickerControls";
 import { RevealGlow } from "./Atmosphere";
+import { SeatTileFace } from "./SeatTile";
 
 // One spin passes every chosen deck front-centre in order, then reveals them.
 type Run = {
@@ -107,6 +108,7 @@ export default function HelixPicker({
   // One deck per player, limited to the eligible pool.
   const seats = Math.max(1, Math.min(players, count));
   const multi = picks.length > 1;
+  const tiles = multi && compact;
   const key = decks.map((d) => d.id).join(",");
   // Visual repetitions never enter the unique pool used by randomIndex.
   const items = useMemo(() => repeatDecks(decks), [decks]);
@@ -515,7 +517,7 @@ export default function HelixPicker({
         {winner && (
           <div
             ref={reveal}
-            className={`helix-reveal ${multi ? `is-multi seats-${picks.length}` : ""}`}
+            className={`helix-reveal ${multi ? `is-multi seats-${picks.length}` : ""} ${tiles ? "is-tiles" : ""}`}
             key={picks.map(d => d.id).join()}
             style={{ "--seats": picks.length } as CSSProperties}
           >
@@ -529,7 +531,7 @@ export default function HelixPicker({
                     data-seat={index + 1}
                     style={{ "--i": index } as CSSProperties}
                   >
-                    {multi && <span className="seat-label">{seatName(index)}</span>}
+                    {multi && !tiles && <span className="seat-label">{seatName(index)}</span>}
                     <div className="reveal-card-wrap">
                       <RevealGlow deck={deck} />
                       <button
@@ -537,15 +539,19 @@ export default function HelixPicker({
                         aria-label={multi ? `View ${seatName(index)}'s deck ${deck.name}` : `View winning deck ${deck.name}`}
                         onClick={() => openDeck(deck)}
                       >
-                        <Artwork
-                          src={coverOf(deck).image}
-                          alt={coverOf(deck).name}
-                          colors={deck.colors}
-                          eager
-                        />
+                        {tiles ? (
+                          <SeatTileFace deck={deck} seat={index + 1} />
+                        ) : (
+                          <Artwork
+                            src={coverOf(deck).image}
+                            alt={coverOf(deck).name}
+                            colors={deck.colors}
+                            eager
+                          />
+                        )}
                       </button>
                     </div>
-                    {multi && (
+                    {multi && !tiles && (
                       <span className="seat-caption">
                         <a href={deck.sourceUrl} target="_blank" rel="noreferrer" title={`Open on ${deck.sourceName}`}>
                           {deck.name}
