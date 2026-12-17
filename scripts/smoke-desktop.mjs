@@ -17,8 +17,10 @@ const extracted = installedDirectory || join(temp, 'extracted app');
 const moved = installedDirectory || join(temp, 'upgraded app');
 const profile = join(temp, 'isolated-profile');
 const zip = join(root, 'release', `DeckShelf-${pkg.version}-windows-x64.zip`);
+// .NET's ZipFile, not Expand-Archive: GitHub's Windows runners load PowerShell 7's archive
+// module into Windows PowerShell, where it fails, and the error must stop the smoke test.
 function extract(destination) {
-  execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Expand-Archive -LiteralPath $env:CA_SMOKE_ZIP -DestinationPath $env:CA_SMOKE_EXTRACT'], {
+  execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', '$ErrorActionPreference = "Stop"; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:CA_SMOKE_ZIP, $env:CA_SMOKE_EXTRACT)'], {
     env: { ...process.env, CA_SMOKE_ZIP: zip, CA_SMOKE_EXTRACT: destination }, stdio: 'inherit',
   });
 }
